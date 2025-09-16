@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposta de Expansão Nacional - Lukma & Rederep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #00449E, #007BFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 250px; /* Altura base para mobile */
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 300px; /* Altura para ecrãs maiores */
+            }
+        }
+        @media (min-width: 1024px) {
+            .chart-container {
+                height: 350px; /* Altura para ecrãs de desktop */
+            }
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .kpi-label {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #4A5568;
+            margin-top: 0.5rem;
+        }
+        @media print {
+            @page {
+                size: A4;
+                margin: 0.5cm;
+            }
+            body {
+                background-color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                font-size: 10pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            header, footer, section, main {
+                box-shadow: none !important;
+                border: none !important;
+            }
+            section {
+                margin-bottom: 1rem !important;
+                padding-bottom: 0 !important;
+            }
+            .kpi-card, #strategy, #potential > div, #support > div > div, #financial {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0;
+                page-break-inside: avoid;
+            }
+            h2 { font-size: 28pt !important; margin-bottom: 0.5rem !important; }
+            h3 { font-size: 16pt !important; margin-bottom: 0.5rem !important; }
+            p { font-size: 9pt !important; line-height: 1.2 !important; }
+            .kpi-card { padding: 0.75rem !important; }
+            .kpi-number { font-size: 2rem !important; }
+            .kpi-label { font-size: 0.8rem !important; margin-top: 0.25rem !important;}
+            #strategy { padding: 1rem !important; }
+            .chart-container {
+                height: 220px !important;
+            }
+            #financial {
+                padding: 1rem !important;
+                background: #f7fafc !important;
+                color: #1a202c !important;
+            }
+             #financial p {
+                color: #1a202c !important;
+                opacity: 1 !important;
+            }
+             #financial .text-4xl {
+                font-size: 2rem !important;
+            }
+            footer { padding: 1rem !important; }
+            footer p { font-size: 8pt !important; }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md p-4 no-print">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logos das empresas -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                 <img src="https://sp-ao.shortpixel.ai/client/to_auto,q_lossless,ret_img/https://lukma.com.br/wp-content/uploads/2022/07/Logo-Grupo-Lukma-1.png" alt="Logo Lukma" class="h-10 sm:h-12">
+                 <img src="https://rederep.com.br/logo.png" alt="Logo Rederep" class="h-28 sm:h-32">
+            </div>
+            <!-- Título visível apenas em ecrãs maiores para um layout mais limpo em mobile -->
+            <h1 class="hidden md:block text-lg lg:text-xl font-bold text-right text-gray-700">Parceria Estratégica para Expansão Nacional</h1>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section class="text-center mb-12">
+            <!-- Título principal responsivo -->
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black mb-2">Rumo à Liderança Nacional</h2>
+            <p class="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">A Lukma, já consolidada em São Paulo, une forças com a Rederep para conquistar o mercado brasileiro, focando em distribuidores, grandes contas e no varejo qualificado.</p>
+        </section>
+
+        <!-- Secção de Oportunidades: empilha em mobile, fica em 3 colunas em ecrãs maiores -->
+        <section id="opportunity" class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                <div class="kpi-card">
+                    <div class="text-5xl md:text-6xl font-black text-[#00449E]">62</div>
+                    <div class="kpi-label">Clientes Mapeados</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="text-5xl md:text-6xl font-black text-[#00449E]">19</div>
+                    <div class="kpi-label">Estados Alvo</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="text-5xl md:text-6xl font-black text-[#00449E]">29</div>
+                    <div class="kpi-label">RCAs na Primeira Onda</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção da Estratégia: layout de grelha responsivo -->
+        <section id="strategy" class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-12">
+            <h3 class="text-2xl font-bold text-center mb-6">Nossa Estratégia de Execução</h3>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Um Diretor de Expansão Comercial dedicado liderará a frente nacional, garantindo uma implementação estruturada e eficaz em todas as etapas do processo.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <div class="border-l-4 border-[#007BFF] bg-blue-50 p-4 rounded-r-lg">
+                    <div class="text-4xl mb-2">📋</div>
+                    <h4 class="font-bold">Estruturar Rotinas</h4>
+                    <p class="text-sm text-gray-600">Definir e otimizar processos comerciais para máxima eficiência.</p>
+                </div>
+                <div class="border-l-4 border-[#007BFF] bg-blue-50 p-4 rounded-r-lg">
+                    <div class="text-4xl mb-2">👥</div>
+                    <h4 class="font-bold">Liderar a Equipe</h4>
+                    <p class="text-sm text-gray-600">Contratar, treinar e gerir a equipe de RCAs para alta performance.</p>
+                </div>
+                <div class="border-l-4 border-[#007BFF] bg-blue-50 p-4 rounded-r-lg">
+                     <div class="text-4xl mb-2">🤝</div>
+                    <h4 class="font-bold">Grandes Negociações</h4>
+                    <p class="text-sm text-gray-600">Atuar diretamente em contas estratégicas nacionais e regionais.</p>
+                </div>
+                 <div class="border-l-4 border-[#007BFF] bg-blue-50 p-4 rounded-r-lg">
+                    <div class="text-4xl mb-2">📈</div>
+                    <h4 class="font-bold">Expandir a Marca</h4>
+                    <p class="text-sm text-gray-600">Ampliar a presença de mercado e reforçar a imagem institucional da Lukma.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Secção Potencial (Gráficos): empilha em mobile/tablet, lado a lado em ecrãs grandes -->
+        <section id="potential" class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-center mb-4">Potencial de Faturamento</h3>
+                <p class="text-center text-gray-600 mb-4">Com a estrutura proposta e a capilaridade da equipe, o potencial de faturamento é expressivo.</p>
+                <div class="chart-container">
+                    <canvas id="potentialChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-center mb-4">Projeção de Crescimento</h3>
+                <p class="text-center text-gray-600 mb-4">A projeção é faseada, visando uma expansão sustentável ao longo de 36 meses.</p>
+                <div class="chart-container">
+                    <canvas id="rampUpChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção de Suporte: grelha responsiva de 3 colunas -->
+        <section id="support" class="mb-12">
+            <h3 class="text-2xl font-bold text-center mb-8">Pilares de Sustentação</h3>
+             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-5xl mb-4">📢</div>
+                    <h4 class="text-xl font-bold mb-2">Marketing Cooperado</h4>
+                    <p class="text-gray-600">Investimento de até <span class="font-bold text-2xl text-[#0062D2]">5%</span> para ativação de mercado e aceleração do giro.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-5xl mb-4">💰</div>
+                    <h4 class="text-xl font-bold mb-2">Política Comercial Atrativa</h4>
+                    <p class="text-gray-600">Comissão para RCAs entre <span class="font-bold text-2xl text-[#0062D2]">3% e 5%</span> para incentivar a performance.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <div class="text-5xl mb-4">🎓</div>
+                    <h4 class="text-xl font-bold mb-2">Treinamento e Eventos</h4>
+                    <p class="text-gray-600">Ações contínuas para fortalecer a marca e capacitar a equipe.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção Financeira: grelha responsiva -->
+        <section id="financial" class="bg-gradient-to-r from-[#00449E] to-[#0062D2] text-white rounded-lg shadow-xl p-8 mb-12">
+            <h3 class="text-3xl font-bold text-center mb-6">A Proposta Financeira</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <p class="text-lg opacity-80">Fixo Mensal</p>
+                    <p class="text-3xl sm:text-4xl font-extrabold">R$ 25.000</p>
+                </div>
+                <div>
+                    <p class="text-lg opacity-80">Variável sobre Faturamento</p>
+                    <p class="text-3xl sm:text-4xl font-extrabold">1,0%</p>
+                </div>
+                <div>
+                    <p class="text-lg opacity-80">Prazo do Contrato</p>
+                    <p class="text-3xl sm:text-4xl font-extrabold">48 Meses</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center p-6">
+        <p class="font-bold text-xl mb-2">Unindo forças para transformar visão em execução.</p>
+        <p>A solidez da Lukma e a experiência da Rederep, juntas para posicionar a marca como referência no setor elétrico brasileiro.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Garante que os gráficos não tenham animações ao imprimir
+             if (window.matchMedia && window.matchMedia('print').matches) {
+                Chart.defaults.animation = false;
+             } else {
+                Chart.defaults.animation = true;
+             }
+            
+            const defaultTooltipCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const potentialCtx = document.getElementById('potentialChart').getContext('2d');
+            new Chart(potentialCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Potencial Mensal', 'Potencial Anual'],
+                    datasets: [{
+                        label: 'Faturamento em Milhões de R$',
+                        data: [7, 84],
+                        backgroundColor: ['#4DA3FF', '#00449E'],
+                        borderColor: ['#4DA3FF', '#00449E'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                             ticks: {
+                                callback: function(value) {
+                                    return 'R$ ' + value + ' mi';
+                                }
+                            }
+                        }
+                    },
+                    ...defaultTooltipCallback,
+                    plugins: {
+                        ...defaultTooltipCallback.plugins,
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            const rampUpCtx = document.getElementById('rampUpChart').getContext('2d');
+            new Chart(rampUpCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Início', '12-18 Meses', '24-36 Meses'],
+                    datasets: [{
+                        label: 'Faturamento Anual em Milhões de R$',
+                        data: [0, 50, 100],
+                        fill: true,
+                        backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                        borderColor: '#007BFF',
+                        tension: 0.1,
+                        pointBackgroundColor: '#007BFF',
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return 'R$ ' + value + ' mi';
+                                }
+                            }
+                        }
+                    },
+                     ...defaultTooltipCallback
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
